@@ -364,13 +364,6 @@ function montarScroll() {
 
 /* ---------- Botón magnético, cursor, sonido ---------- */
 if (fino && !quieto) {
-  $$('.golpe').forEach((b) => {
-    b.addEventListener('pointermove', (e) => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${((e.clientX - (r.left + r.width / 2)) * 0.18).toFixed(1)}px,${((e.clientY - (r.top + r.height / 2)) * 0.28).toFixed(1)}px)`;
-    });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
   const cv = $('#estela'), an = $('#anillo');
   if (cv && an) { H.classList.add('cursor-propio'); iniciarCursor(cv, an); }
 }
