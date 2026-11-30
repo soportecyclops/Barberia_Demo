@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="es-demo">
+<head>
+<script>(function(h){h.classList.add('js');var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r){h.classList.add('reduced')}else{h.classList.add('pre');setTimeout(function(){h.classList.remove('pre')},9000)}})(document.documentElement)</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corte Urbano — ejemplo de página web para barberías | Soporte Cyclops</title>
+<meta name="description" content="Ejemplo real de página web para barberías, hecha por Soporte Cyclops. Corte Urbano es un negocio ficticio: la página muestra cómo quedaría la de tu negocio.">
+<link rel="canonical" href="https://www.soportecyclops.com.ar/demos/barberia/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Corte Urbano | Barber Studio, Palermo Soho">
+<meta property="og:description" content="Fades precisos, perfiles a navaja y turnos que se respetan.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://www.soportecyclops.com.ar/demos/barberia/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portada de la web de Corte Urbano">
+
+<link rel="preload" as="font" type="font/woff2" href="./fonts/josefin-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/mono-400.woff2" crossorigin>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0A0E18">
+<link rel="stylesheet" href="./demobar.css">
+<link rel="stylesheet" href="./transicion.css">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"HairSalon",
+  "name":"Corte Urbano Barber Studio",
+  "image":"https://www.soportecyclops.com.ar/demos/barberia/og.jpg",
+  "url":"https://www.corteurbano.com.ar","telephone":"+5491122334455",
+  "address":{"@type":"PostalAddress","streetAddress":"Costa Rica 4500","addressLocality":"Palermo Soho","addressRegion":"CABA","postalCode":"1414","addressCountry":"AR"},
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:00","closes":"21:00"}],
+  "priceRange":"$$"
+}
+</script>
+  <script type="module" crossorigin src="./assets/index-C_5o2NRp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-8trttrOO.css">
+</head>
+<body>
+
+<a href="#contenido" class="ir-al-grano">Saltar al contenido principal</a>
+<div class="progreso" aria-hidden="true"><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grano" aria-hidden="true"></div>
+<canvas id="estela" aria-hidden="true"></canvas>
+<div id="anillo" class="anillo" aria-hidden="true"></div>
+
+<header class="barra" id="barra">
+  <a href="#inicio" class="sello" aria-label="Inicio — Corte Urbano">
+    <b>Corte Urbano</b>
+    <i>Barber Studio</i>
+  </a>
+  <button class="sonido" id="sonido" type="button" aria-pressed="false" aria-label="Activar sonido ambiente"><span class="barritas" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="rutas">
+    <span class="hamburguesa__rayas" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <nav class="rutas" id="rutas" aria-label="Secciones">
+    <a href="#corte">El corte</a>
+    <a href="#precios">Precios</a>
+    <a href="#ritual">El estudio</a>
+    <a href="#dudas">Dudas</a>
+    <a href="#donde">Dónde estamos</a>
+    <a href="#turnero" class="turno">Sacar turno</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+  <!-- Acto 1 · Entrada -->
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="hero__texto">
+      <p class="chapa">Palermo Soho · Sólo con turno</p>
+      <h1 id="h1">
+        <span class="l" style="--i:0"><span>Cortes</span></span>
+        <span class="l" style="--i:1"><span>limpios.</span></span>
+        <span class="l l--roja" style="--i:2"><span>Degradados</span></span>
+        <span class="l l--roja" style="--i:3"><span>perfectos.</span></span>
+      </h1>
+      <p class="hero__lede">Ni de salón antiguo ni de peluquería rápida. <b>Corte Urbano</b> es tu estudio en Palermo Soho: fades precisos, perfiles a navaja, birra fría y barberos que entienden tu estilo.</p>
+      <div class="hero__acciones">
+        <a href="#turnero" class="golpe">Reservar turno</a>
+        <a href="https://wa.me/5491122334455?text=Hola%2C%20quiero%20sacar%20un%20turno" class="enlace">o escribinos por WhatsApp</a>
+      </div>
+      <p class="estado" id="estado"><i aria-hidden="true"></i><span>Martes a sábado, 11 a 21</span></p>
+      <p class="libre" id="libre" hidden></p>
+    </div>
+
+    <figure class="hero__foto">
+      <img src="./img/01-barbero-moderno-realizando-un-degradado.jpg" width="800" height="1198" alt="Barbero trabajando un degradado con máquina sobre la nuca de un cliente" decoding="async">
+      <figcaption>El degradado se trabaja con tres números de peine. Si se nota el salto, está mal hecho.</figcaption>
+    </figure>
+
+    <a href="#corte" class="hero__baja" aria-label="Bajar al recorrido del corte"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- Marquesina: se acelera con el scroll -->
+  <div class="marquesina" aria-hidden="true">
+    <div class="marquesina__fila"><div class="marquesina__tira"><span>Fade</span><i></i><span>Taper</span><i></i><span>Navaja</span><i></i><span>Barba</span><i></i><span>Skin fade</span><i></i><span>Mullet</span><i></i><span>Buzz cut</span><i></i><span>Perfilado</span><i></i><span>Fade</span><i></i><span>Taper</span><i></i><span>Navaja</span><i></i><span>Barba</span><i></i><span>Skin fade</span><i></i><span>Mullet</span><i></i><span>Buzz cut</span><i></i><span>Perfilado</span><i></i></div></div>
+    <div class="marquesina__fila marquesina__fila--hueca"><div class="marquesina__tira"><span>Fade</span><i></i><span>Taper</span><i></i><span>Navaja</span><i></i><span>Barba</span><i></i><span>Skin fade</span><i></i><span>Mullet</span><i></i><span>Buzz cut</span><i></i><span>Perfilado</span><i></i><span>Fade</span><i></i><span>Taper</span><i></i><span>Navaja</span><i></i><span>Barba</span><i></i><span>Skin fade</span><i></i><span>Mullet</span><i></i><span>Buzz cut</span><i></i><span>Perfilado</span><i></i></div></div>
+  </div>
+
+  <!-- Acto 2 · El corte en cuatro tiempos (recorrido fijado al scroll) -->
+  <section class="tiempos" id="corte" aria-labelledby="h-corte">
+    <div class="tiempos__pin">
+      <div class="tiempos__col">
+        <p class="rotulo">El corte en cuatro tiempos</p>
+        <h2 id="h-corte">Lo que pasa<br>en la silla</h2>
+        <div class="tiempos__lista">
+          <article class="tiempo activo">
+            <b class="tiempo__n">01</b>
+            <h3>Consulta</h3>
+            <p>Antes de prender la máquina, hablamos: largo, estilo y cada cuánto venís. El degradado se trabaja con tres números de peine; si se nota el salto, está mal hecho.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">02</b>
+            <h3>Máquina</h3>
+            <p>Wahl y Andis, desarmadas y desinfectadas entre cliente y cliente. Transiciones sin marcas: skin fade, taper, mullet o buzz cut.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">03</b>
+            <h3>Navaja</h3>
+            <p>Hoja descartable abierta frente a vos. Perfilado de contorno y nuca, con aceite pre-shave para que la piel no se irrite.</p>
+          </article>
+          <article class="tiempo">
+            <b class="tiempo__n">04</b>
+            <h3>Toalla caliente</h3>
+            <p>Cierre con toalla caliente y bálsamo hidratante. Salís con el pelo peinado y la barba lista.</p>
+          </article>
+        </div>
+        <p class="tiempos__cuenta" aria-hidden="true"><span id="tiempo-actual">01</span> / 04</p>
+        <a href="#precios" class="saltar">Saltar el recorrido</a>
+      </div>
+      <div class="tiempos__escena" aria-hidden="true">
+        <div class="poste-css"></div>
+        <div class="hud">
+          <p class="hud__linea"><span id="hud-fase">Consulta</span><span id="hud-min">05 min</span></p>
+          <div class="hud__barra"><i class="on" style="--w:11"></i><i style="--w:44"></i><i style="--w:22"></i><i style="--w:23"></i></div>
+          <p class="hud__pie"><span>Sesión completa</span><span>45 min</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acto 3 · El oficio -->
+  <section class="oficio" id="oficio" aria-labelledby="h-oficio">
+    <div class="oficio__cab">
+      <p class="rotulo entra">El oficio</p>
+      <h2 id="h-oficio">Hecho a mano,<br>medido en milímetros</h2>
+      <p class="tramo__entrada entra">No hay dos cabezas iguales. Por eso cada corte arranca mirando la tuya, no un catálogo.</p>
+    </div>
+    <div class="oficio__grilla">
+      <figure class="oficio__foto oficio__foto--a">
+        <img src="./img/01-barbero-moderno-realizando-un-degradado.jpg" width="800" height="1198" alt="Barbero trabajando un degradado con máquina sobre la nuca de un cliente" loading="lazy" decoding="async">
+        <figcaption>El degradado se trabaja con tres números de peine. Si se nota el salto, está mal hecho.</figcaption>
+      </figure>
+      <figure class="oficio__foto oficio__foto--b">
+        <img src="./img/02-herramientas-de-barberia-moderna.jpg" width="800" height="533" alt="Máquinas, tijeras y navajas de barbería ordenadas sobre el mostrador" loading="lazy" decoding="async">
+        <figcaption>Las máquinas se desarman y se desinfectan entre cliente y cliente. Lleva cinco minutos y se hace igual.</figcaption>
+      </figure>
+    </div>
+    <ul class="oficio__cifras">
+      <li class="oficio__cifra"><b>3</b><span>números de peine en cada degradado</span></li>
+      <li class="oficio__cifra"><b>1</b><span>hoja nueva, abierta frente a cada cliente</span></li>
+      <li class="oficio__cifra"><b>0</b><span>apuro: sólo con turno, sin cola</span></li>
+    </ul>
+  </section>
+
+  <!-- Acto 4 · Precios -->
+  <section class="tramo" id="precios" aria-labelledby="h-precios">
+    <p class="rotulo entra">Lo que hacemos</p>
+    <h2 id="h-precios">La pizarra</h2>
+    <p class="tramo__entrada entra">Precios de referencia. El platinado se cotiza en la consulta porque depende del largo y del estado del pelo.</p>
+
+    <ul class="pizarra">
+      <li class="renglon entra" style="--d:0">
+        <div class="renglon__linea">
+          <h3>Corte &amp; Fade</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b data-n="14000">$14.000</b><small>45 min</small></span>
+        </div>
+        <p>Skin fades, taper, mullet, buzz cut. Máquinas Wahl y Andis para transiciones sin marcas.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="corte-fade">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:1">
+        <div class="renglon__linea">
+          <h3>Barba Premium</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b data-n="11000">$11.000</b><small>30 min</small></span>
+        </div>
+        <p>Toalla caliente, aceite pre-shave, perfilado a navaja descartable y bálsamo hidratante.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="barba">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:2">
+        <div class="renglon__linea">
+          <h3>Corte + Barba</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b data-n="22000">$22.000</b><small>1 h 15</small></span>
+        </div>
+        <p>Los dos servicios en una sola sesión. Sale menos que por separado.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="corte-barba">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="renglon entra" style="--d:3">
+        <div class="renglon__linea">
+          <h3>Platinados &amp; Color</h3>
+          <span class="renglon__puntos" aria-hidden="true"></span>
+          <span class="renglon__precio"><b>a cotizar</b><small>2 a 4 h</small></span>
+        </div>
+        <p>Decoloraciones globales, platinados blancos y colores fantasía, con protector de fibra capilar.</p>
+        <a class="renglon__reservar" href="#turnero" data-servicio="color">Reservar este <span aria-hidden="true">→</span></a>
+      </li>
+    </ul>
+    <p class="pizarra__pie entra">Efectivo, MercadoPago y débito. Los trabajos de color llevan seña al agendar.</p>
+  </section>
+
+  <!-- Acto 5 · Armá tu corte -->
+  <section class="tramo armar" id="armar" aria-labelledby="h-armar">
+    <p class="rotulo entra">Antes de sentarte</p>
+    <h2 id="h-armar">Armá tu corte</h2>
+    <p class="tramo__entrada entra">Elegí el degradado, el largo y la barba. Ves cómo queda y te lo llevás al turno ya armado: el barbero arranca sabiendo qué hacer.</p>
+    <div class="corte entra">
+      <div class="corte__escena"></div>
+      <div class="corte__panel">
+        <fieldset class="corte__grupo"><legend>Degradado</legend><div class="chips"><label class="chip"><input type="radio" name="fade" value="skin"><span>Skin</span></label><label class="chip"><input type="radio" name="fade" value="alto"><span>Alto</span></label><label class="chip"><input type="radio" name="fade" value="medio" checked><span>Medio</span></label><label class="chip"><input type="radio" name="fade" value="bajo"><span>Bajo</span></label><label class="chip"><input type="radio" name="fade" value="taper"><span>Taper</span></label></div></fieldset>
+        <fieldset class="corte__grupo"><legend>Largo arriba</legend><div class="chips"><label class="chip"><input type="radio" name="largo" value="ras"><span>Al ras</span></label><label class="chip"><input type="radio" name="largo" value="corto" checked><span>Corto</span></label><label class="chip"><input type="radio" name="largo" value="medio"><span>Medio</span></label><label class="chip"><input type="radio" name="largo" value="largo"><span>Largo</span></label><label class="chip"><input type="radio" name="largo" value="mullet"><span>Mullet</span></label></div></fieldset>
+        <fieldset class="corte__grupo"><legend>Barba</legend><div class="chips"><label class="chip"><input type="radio" name="barba" value="ninguna" checked><span>Sin barba</span></label><label class="chip"><input type="radio" name="barba" value="candado"><span>Candado</span></label><label class="chip"><input type="radio" name="barba" value="corta"><span>Corta</span></label><label class="chip"><input type="radio" name="barba" value="llena"><span>Llena</span></label></div></fieldset>
+        <ul class="corte__lectura" id="corte-lectura" aria-live="polite"></ul>
+        <p class="corte__precio" id="corte-precio"></p>
+        <button type="button" class="golpe" id="corte-reservar">Reservar este corte <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acto 6 · El estudio -->
+  <section class="tramo" id="ritual" aria-labelledby="h-ritual">
+    <p class="rotulo entra">Más que un corte</p>
+    <h2 id="h-ritual">El ritual</h2>
+    <p class="tramo__entrada entra">Sabemos que venir a la barbería es tu momento de desconexión. El estudio está armado para eso.</p>
+    <ol class="ritual">
+      <li class="entra"><b>01</b><strong>La barra</strong><span>Cortate tomando una cerveza fría, un vermut o un buen café. Invita la casa.</span></li>
+      <li class="entra"><b>02</b><strong>Sala de espera</strong><span>Sofás cómodos, PS5 y buena música urbana. Si llegás temprano, no molestás.</span></li>
+      <li class="entra"><b>03</b><strong>Higiene estricta</strong><span>Navajas de un solo uso abiertas frente a vos y máquinas desinfectadas entre cada cliente.</span></li>
+    </ol>
+  </section>
+
+  <!-- Acto 5 · Turnero -->
+  <section class="tramo turnero" id="turnero" aria-labelledby="h-turnero">
+    <p class="rotulo entra">Reservá</p>
+    <h2 id="h-turnero">Tu turno, en cuatro pasos</h2>
+    <div class="turnero__app" id="turnero-app">
+      <div class="turnero__respaldo">
+        <p class="tramo__entrada">Elegí servicio y horario escribiéndonos por WhatsApp. Respondemos en el día.</p>
+        <a href="https://wa.me/5491122334455?text=Hola%2C%20quiero%20sacar%20un%20turno" class="golpe">Sacá tu turno por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acto 6 · Dudas -->
+  <section class="tramo" id="dudas" aria-labelledby="h-dudas">
+    <p class="rotulo entra">Antes de venir</p>
+    <h2 id="h-dudas">Dudas frecuentes</h2>
+    <details class="pregunta entra">
+      <summary>¿Atienden por orden de llegada o con turno?</summary>
+      <p>Sólo con turno previo. Respetamos tu horario a rajatabla: si sacaste a las 18:00, te sentás a las 18:00. Podés caer un rato antes para tomar algo en la barra.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Qué métodos de pago aceptan?</summary>
+      <p>Efectivo, MercadoPago (transferencia o QR) y tarjetas de débito. Los trabajos largos como platinados requieren una seña simbólica al agendar.</p>
+    </details>
+    <details class="pregunta entra">
+      <summary>¿Cuánto tengo que esperar para volver?</summary>
+      <p>Un fade prolijo se nota a las tres semanas y pierde forma a las cinco. Si querés mantenerlo siempre al día, cada cuatro semanas es el punto justo.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="cierre" id="donde">
+  <div class="cierre__caja">
+    <h2>Costa Rica 4500, Palermo Soho</h2>
+    <div class="cierre__datos">
+      <div>
+        <h3>Horarios</h3>
+        <p>Martes a sábado, 11 a 21</p>
+        <p>Domingo y lunes, cerrado</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p><a href="https://wa.me/5491122334455">WhatsApp 11 2233-4455</a></p>
+        <p>Costa Rica 4500, CABA</p>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <p><a href="https://autogestion.produccion.gob.ar/consumidores" rel="noopener">Defensa del Consumidor</a></p>
+        <p><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos</a></p>
+      </div>
+    </div>
+    <div class="cierre__legal">
+      <p>© 2026 Corte Urbano. Todos los derechos reservados.</p>
+      <p>Fotografías de demostración: Unsplash (Unsplash License).</p>
+    </div>
+  </div>
+</footer>
+
+
+<div class="sc-demobar" role="complementary" aria-label="Aviso de demostración">
+  <p class="sc-demobar__txt">
+    <strong>Ejemplo de demostración.</strong>
+    <span>Corte Urbano es un negocio ficticio. Esta página la hicimos para mostrar cómo quedaría la tuya.</span>
+  </p>
+  <div class="sc-demobar__acts">
+    <a class="sc-demobar__cta" href="https://wa.me/5491166804450?text=Hola%2C%20vi%20el%20ejemplo%20de%20barberia%20y%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero una así</a>
+    <a class="sc-demobar__back" href="/demos/">Ver los otros ejemplos</a>
+  </div>
+</div>
+</body>
+</html>
