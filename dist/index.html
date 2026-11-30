@@ -35,8 +35,8 @@
   "priceRange":"$$"
 }
 </script>
-  <script type="module" crossorigin src="./assets/index-C_5o2NRp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-8trttrOO.css">
+  <script type="module" crossorigin src="./assets/index-D7X46IS2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-I8-E5bSD.css">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
     <b>Corte Urbano</b>
     <i>Barber Studio</i>
   </a>
-  <button class="sonido" id="sonido" type="button" aria-pressed="false" aria-label="Activar sonido ambiente"><span class="barritas" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button class="sonido" id="sonido" type="button" aria-pressed="false" aria-label="Activar la música"><span class="barritas" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="rutas">
     <span class="hamburguesa__rayas" aria-hidden="true"><i></i><i></i></span>
   </button>
@@ -167,6 +167,18 @@
     </ul>
   </section>
 
+  <section class="tramo equipo" id="equipo" aria-labelledby="h-equipo">
+    <p class="rotulo entra">El equipo</p>
+    <h2 id="h-equipo">Elegí quién te corta</h2>
+    <p class="tramo__entrada entra">Cada barbero tiene su mano. Si ya sabés con quién, reservás directo con él; si no, te recomendamos uno según el corte que armes.</p>
+    <ul class="equipo__lista">
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#E04B3F" aria-hidden="true">NF</span><h3>Nico Ferrer</h3><p class="barbero__rol">Degradados y fades</p><p>Skin, burst y drop fade. Líneas limpias, cero escalones.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="nico">Reservar con Nico</a></li>
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#3F7BE0" aria-hidden="true">LI</span><h3>Lucas Ibarra</h3><p class="barbero__rol">Navaja y barba</p><p>Perfilados, afeitado clásico y barbas largas con toalla caliente.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="lucas">Reservar con Lucas</a></li>
+      <li class="barbero entra"><span class="avatar avatar--grande" style="--tono:#D9A441" aria-hidden="true">MQ</span><h3>Mati Quiroga</h3><p class="barbero__rol">Pelo largo, rizos y color</p><p>Cortes con tijera, rizos, mullet y platinados.</p><a href="#turnero" class="golpe golpe--fantasma" data-barbero="mati">Reservar con Mati</a></li>
+    </ul>
+  </section>
+
+
   <!-- Acto 4 · Precios -->
   <section class="tramo" id="precios" aria-labelledby="h-precios">
     <p class="rotulo entra">Lo que hacemos</p>
@@ -218,13 +230,14 @@
   <section class="tramo armar" id="armar" aria-labelledby="h-armar">
     <p class="rotulo entra">Antes de sentarte</p>
     <h2 id="h-armar">Armá tu corte</h2>
-    <p class="tramo__entrada entra">Elegí el degradado, el largo y la barba. Ves cómo queda y te lo llevás al turno ya armado: el barbero arranca sabiendo qué hacer.</p>
+    <p class="tramo__entrada entra">Elegí el degradado, el largo, la barba y los detalles. Ves cómo queda y te lo llevás al turno ya armado: el barbero arranca sabiendo qué hacer.</p>
     <div class="corte entra">
       <div class="corte__escena"></div>
       <div class="corte__panel">
-        <fieldset class="corte__grupo"><legend>Degradado</legend><div class="chips"><label class="chip"><input type="radio" name="fade" value="skin"><span>Skin</span></label><label class="chip"><input type="radio" name="fade" value="alto"><span>Alto</span></label><label class="chip"><input type="radio" name="fade" value="medio" checked><span>Medio</span></label><label class="chip"><input type="radio" name="fade" value="bajo"><span>Bajo</span></label><label class="chip"><input type="radio" name="fade" value="taper"><span>Taper</span></label></div></fieldset>
-        <fieldset class="corte__grupo"><legend>Largo arriba</legend><div class="chips"><label class="chip"><input type="radio" name="largo" value="ras"><span>Al ras</span></label><label class="chip"><input type="radio" name="largo" value="corto" checked><span>Corto</span></label><label class="chip"><input type="radio" name="largo" value="medio"><span>Medio</span></label><label class="chip"><input type="radio" name="largo" value="largo"><span>Largo</span></label><label class="chip"><input type="radio" name="largo" value="mullet"><span>Mullet</span></label></div></fieldset>
-        <fieldset class="corte__grupo"><legend>Barba</legend><div class="chips"><label class="chip"><input type="radio" name="barba" value="ninguna" checked><span>Sin barba</span></label><label class="chip"><input type="radio" name="barba" value="candado"><span>Candado</span></label><label class="chip"><input type="radio" name="barba" value="corta"><span>Corta</span></label><label class="chip"><input type="radio" name="barba" value="llena"><span>Llena</span></label></div></fieldset>
+        <fieldset class="corte__grupo"><legend>Degradado</legend><div class="chips"><label class="chip"><input type="radio" name="fade" value="skin"><span>Skin</span></label><label class="chip"><input type="radio" name="fade" value="alto"><span>Alto</span></label><label class="chip"><input type="radio" name="fade" value="medio" checked><span>Medio</span></label><label class="chip"><input type="radio" name="fade" value="burst"><span>Burst</span></label><label class="chip"><input type="radio" name="fade" value="bajo"><span>Bajo</span></label><label class="chip"><input type="radio" name="fade" value="taper"><span>Taper</span></label><label class="chip"><input type="radio" name="fade" value="drop"><span>Drop</span></label><label class="chip"><input type="radio" name="fade" value="tijera"><span>Sólo tijera</span></label></div></fieldset>
+        <fieldset class="corte__grupo"><legend>Largo arriba</legend><div class="chips"><label class="chip"><input type="radio" name="largo" value="ras"><span>Al ras</span></label><label class="chip"><input type="radio" name="largo" value="corto" checked><span>Corto</span></label><label class="chip"><input type="radio" name="largo" value="crop"><span>Crop</span></label><label class="chip"><input type="radio" name="largo" value="medio"><span>Medio</span></label><label class="chip"><input type="radio" name="largo" value="atras"><span>Peinado atrás</span></label><label class="chip"><input type="radio" name="largo" value="pompa"><span>Pompadour</span></label><label class="chip"><input type="radio" name="largo" value="rizos"><span>Rizos</span></label><label class="chip"><input type="radio" name="largo" value="largo"><span>Largo</span></label><label class="chip"><input type="radio" name="largo" value="mullet"><span>Mullet</span></label></div></fieldset>
+        <fieldset class="corte__grupo"><legend>Barba</legend><div class="chips"><label class="chip"><input type="radio" name="barba" value="ninguna" checked><span>Sin barba</span></label><label class="chip"><input type="radio" name="barba" value="sombra"><span>Sombra</span></label><label class="chip"><input type="radio" name="barba" value="bigote"><span>Bigote</span></label><label class="chip"><input type="radio" name="barba" value="candado"><span>Candado</span></label><label class="chip"><input type="radio" name="barba" value="corta"><span>Corta</span></label><label class="chip"><input type="radio" name="barba" value="llena"><span>Llena</span></label><label class="chip"><input type="radio" name="barba" value="larga"><span>Larga</span></label></div></fieldset>
+        <fieldset class="corte__grupo"><legend>Extras</legend><div class="chips"><label class="chip"><input type="checkbox" name="extra" value="linea"><span>Línea a navaja</span></label><label class="chip"><input type="checkbox" name="extra" value="contorno"><span>Contorno</span></label><label class="chip"><input type="checkbox" name="extra" value="cejas"><span>Cejas</span></label></div></fieldset>
         <ul class="corte__lectura" id="corte-lectura" aria-live="polite"></ul>
         <p class="corte__precio" id="corte-precio"></p>
         <button type="button" class="golpe" id="corte-reservar">Reservar este corte <span aria-hidden="true">→</span></button>
@@ -247,7 +260,7 @@
   <!-- Acto 5 · Turnero -->
   <section class="tramo turnero" id="turnero" aria-labelledby="h-turnero">
     <p class="rotulo entra">Reservá</p>
-    <h2 id="h-turnero">Tu turno, en cuatro pasos</h2>
+    <h2 id="h-turnero">Tu turno, en cinco pasos</h2>
     <div class="turnero__app" id="turnero-app">
       <div class="turnero__respaldo">
         <p class="tramo__entrada">Elegí servicio y horario escribiéndonos por WhatsApp. Respondemos en el día.</p>
@@ -296,9 +309,14 @@
         <p><a href="https://www.argentina.gob.ar/aaip/datospersonales" rel="noopener">Protección de datos</a></p>
       </div>
     </div>
+    <div class="mapa" id="mapa">
+      <iframe title="Mapa: Costa Rica 4500, Palermo Soho, Buenos Aires" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps?q=Costa+Rica+4500,+Palermo,+Buenos+Aires,+Argentina&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
+      <a class="golpe golpe--fantasma" href="https://www.google.com/maps/dir/?api=1&amp;destination=Costa+Rica+4500,+Palermo,+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="cierre__legal">
       <p>© 2026 Corte Urbano. Todos los derechos reservados.</p>
-      <p>Fotografías de demostración: Unsplash (Unsplash License).</p>
+      <p>Fotografías de demostración: Unsplash (Unsplash License). Música: «Moonlight Bay», American Quartet (1911), dominio público, Library of Congress.</p>
     </div>
   </div>
 </footer>

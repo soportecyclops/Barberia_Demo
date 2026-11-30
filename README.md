@@ -34,3 +34,11 @@ Se publica el contenido de `dist/`.
 - `public/` fuentes (woff2), imágenes, `og.jpg`, `demobar.css`, `transicion.css`.
 
 Fotografías de demostración: Unsplash (Unsplash License).
+
+
+## Novedades (reservas, configurador, música, mapa)
+
+- **Elegí tu barbero**: la reserva ahora es servicio → barbero → fecha y hora → datos → confirmar. Opción "Sin preferencia" (primer lugar libre del equipo) o un barbero concreto, con su próximo turno. La sección "El equipo" reserva directo con cada uno y el configurador recomienda al barbero según el corte armado. El equipo y su disponibilidad están en `src/tiempo.js` (`BARBEROS`).
+- **Armá tu corte** con más opciones: 8 degradados, 9 largos, 7 barbas y 3 extras (línea a navaja, contorno, cejas).
+- **Música**: "Moonlight Bay", American Quartet (1911), grabación de dominio público (Library of Congress / Proyecto Gutenberg). Archivo en `public/moonlight-bay.mp3`; sólo se descarga si la persona activa la música.
+- **Mapa**: Google Maps embebido (sin API key) en el pie, más el botón "Cómo llegar".

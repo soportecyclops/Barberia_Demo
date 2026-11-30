@@ -32,44 +32,65 @@ export function ahoraBA() {
 export const dow = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 export const abierto = (dia) => dia >= 2 && dia <= 6;
 
+/* Equipo de ejemplo. `libres` = días de la semana (0 dom … 6 sáb) en que NO trabaja; `desde` = minuto en que arranca. */
+export const BARBEROS = [
+  { id: 'nico',  n: 'Nico Ferrer',  corto: 'Nico',  rol: 'Degradados y fades', esp: 'Skin, burst y drop fade. Líneas limpias, cero escalones.', libres: [2], desde: 660, tono: '#E04B3F' },
+  { id: 'lucas', n: 'Lucas Ibarra', corto: 'Lucas', rol: 'Navaja y barba',     esp: 'Perfilados, afeitado clásico y barbas largas con toalla caliente.', libres: [3], desde: 660, tono: '#3F7BE0' },
+  { id: 'mati',  n: 'Mati Quiroga', corto: 'Mati',  rol: 'Pelo largo, rizos y color', esp: 'Cortes con tijera, rizos, mullet y platinados.', libres: [6], desde: 840, tono: '#D9A441' },
+];
+export const barberoPorId = (id) => BARBEROS.find((b) => b.id === id) || null;
+export const trabaja = (b, dia) => !b.libres.includes(dia);
+
 /* Disponibilidad de ejemplo, estable entre visitas (en la web real viene de la agenda). */
-export function ocupado(iso, min) {
-  let h = 7; const c = iso + min;
+export function ocupado(iso, min, quien = '') {
+  let h = 7; const c = iso + min + quien;
   for (let i = 0; i < c.length; i++) h = (h * 31 + c.charCodeAt(i)) >>> 0;
   return h % 4 === 0;
 }
-export function listarHoras(d, s) {
+const libreEn = (b, d, t) => trabaja(b, d.dow) && t >= b.desde && !ocupado(d.iso, t, b.id);
+/** Horarios del día. Con un barbero concreto, los suyos; con "cualquiera", el que primero tenga lugar (queda en `barbero`). */
+export function listarHoras(d, s, quien = 'cualquiera') {
   const a = ahoraBA(), hoy = d.y === a.y && d.m === a.m && d.d === a.d, out = [];
+  const equipo = quien === 'cualquiera' ? BARBEROS : [barberoPorId(quien)];
   for (let t = ABRE; t + s.m <= CIERRA; t += 30) {
     if (hoy && t < a.h * 60 + a.mi + 60) continue;
-    out.push({ min: t, ocupado: ocupado(d.iso, t) });
+    if (!equipo.some((b) => trabaja(b, d.dow) && t >= b.desde)) continue;
+    const libre = equipo.find((b) => libreEn(b, d, t));
+    out.push({ min: t, ocupado: !libre, barbero: libre ? libre.id : null });
   }
   return out;
 }
-export function listarDias(s, cuantos = 8) {
+export function listarDias(s, cuantos = 8, quien = 'cualquiera') {
   const a = ahoraBA(), out = []; let k = 0;
-  while (out.length < cuantos && k < 30) {
+  while (out.length < cuantos && k < 40) {
     const f = new Date(Date.UTC(a.y, a.m - 1, a.d + k));
     const d = { y: f.getUTCFullYear(), m: f.getUTCMonth() + 1, d: f.getUTCDate(), dow: f.getUTCDay() };
     d.iso = d.y + '-' + pad(d.m) + '-' + pad(d.d);
-    if (abierto(d.dow) && listarHoras(d, s).length) out.push(d);
+    if (abierto(d.dow) && listarHoras(d, s, quien).some((h) => !h.ocupado)) out.push(d);
     k++;
   }
   return out;
 }
+/** Próximo turno libre de un barbero (o del equipo): { cuando, hora, dia, min } */
+export function proximoDe(quien = 'cualquiera', s = SERV[0]) {
+  const a = ahoraBA();
+  for (const d of listarDias(s, 6, quien)) {
+    const libre = listarHoras(d, s, quien).find((h) => !h.ocupado);
+    if (!libre) continue;
+    const hoy = d.y === a.y && d.m === a.m && d.d === a.d;
+    const cuando = hoy ? 'hoy' : (d.dow === new Date(Date.UTC(a.y, a.m - 1, a.d + 1)).getUTCDay() ? 'mañana' : DIAS[d.dow]);
+    return { cuando, hora: hh(libre.min), min: libre.min, barbero: libre.barbero, hoy };
+  }
+  return null;
+}
 
 /* Primer horario libre y cuántos quedan hoy, para el hero. */
 export function proximoLibre(s = SERV[0]) {
-  const a = ahoraBA();
-  const dias = listarDias(s, 3);
-  for (const d of dias) {
-    const libres = listarHoras(d, s).filter((h) => !h.ocupado);
-    if (!libres.length) continue;
-    const hoy = d.y === a.y && d.m === a.m && d.d === a.d;
-    const cuando = hoy ? 'hoy' : (d.dow === new Date(Date.UTC(a.y, a.m - 1, a.d + 1)).getUTCDay() ? 'mañana' : DIAS[d.dow]);
-    return { cuando, hora: hh(libres[0].min), libresHoy: hoy ? libres.length : 0 };
-  }
-  return null;
+  const a = ahoraBA(), p = proximoDe('cualquiera', s);
+  if (!p) return null;
+  let libresHoy = 0;
+  if (p.hoy) { const d = listarDias(s, 1)[0]; libresHoy = d ? listarHoras(d, s).filter((h) => !h.ocupado).length : 0; }
+  return { cuando: p.cuando, hora: p.hora, libresHoy };
 }
 
 export function estadoLocal() {

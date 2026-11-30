@@ -175,7 +175,7 @@ function construirIntro() {
       <p class="intro__marca">Corte Urbano<small>Barber Studio</small></p>
       <p class="intro__cuenta"><span id="intro-n">0</span>%</p>
       <button type="button" class="golpe intro__entrar" disabled>Entrar al estudio</button>
-      <label class="intro__sonido"><input type="checkbox" id="intro-sonido"> Activar sonido ambiente</label>
+      <label class="intro__sonido"><input type="checkbox" id="intro-sonido"> Música de fondo</label>
     </div>`;
   D.body.appendChild(el);
   return el;
@@ -378,7 +378,7 @@ const sonidoBtn = $('#sonido');
 if (sonidoBtn) sonidoBtn.addEventListener('click', () => {
   const on = sonido.encender(!sonido.estaActivo());
   sonidoBtn.setAttribute('aria-pressed', String(on));
-  sonidoBtn.setAttribute('aria-label', on ? 'Silenciar sonido ambiente' : 'Activar sonido ambiente');
+  sonidoBtn.setAttribute('aria-label', on ? 'Silenciar la música' : 'Activar la música');
 });
 D.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.golpe,.opcion,.chip')) sonido.clic(); });
 
