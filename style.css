@@ -130,7 +130,9 @@ html.js:not(.reduced) .grano{animation:grano 1.2s steps(6) infinite}
   --p:0}
 .hero__texto{position:relative;z-index:2;align-self:end;padding-right:var(--aire)}
 .hero h1{font-size:var(--p-gigante);line-height:.86;letter-spacing:-.02em;margin:0 0 1.6rem}
-.l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+/* El interlineado del h1 es menor a 1: el contenedor de la animación necesita aire arriba y abajo
+   (con margen negativo que lo compensa) para no cortar las letras. */
+.l{display:block;overflow:hidden;padding:.18em .06em .14em;margin:-.18em -.06em -.14em}
 .l>span{display:block;transition:transform 1.3s var(--cine) calc(var(--i,0)*110ms)}
 .l--roja{color:var(--senal-viva)}
 html.pre .l>span{transform:translateY(112%)}
