@@ -320,7 +320,7 @@ export class Escena {
       oy = S.offY + 0.22 * k;
     }
     const w = this.w, h = this.h;
-    this.camera.setViewOffset(w, h, ox * w, oy * h, w, h);
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; this.camera.setViewOffset(w, h, ox * Math.min(w, 90 * rem), oy * h, w, h);
     return z;
   }
 
