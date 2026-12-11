@@ -40,6 +40,7 @@ const volver = () => el('button', { type: 'button', class: 'golpe golpe--fantasm
 
 function paso0() {
   const fs = el('fieldset', { class: 'opciones' }, [el('legend', { class: 'sr-solo', text: 'Servicio' })]);
+  if (!est.serv && SERV.length) est.serv = SERV[0].id;
   const sig = el('button', { type: 'button', class: 'golpe', text: 'Elegir barbero', on: { click: () => { if (est.serv) ir(1); } } });
   if (!est.serv) sig.disabled = true;
   SERV.forEach((s) => fs.appendChild(opcion('serv', 'serv-' + s.id, s.id, s.n, precio(s) + ' · ' + s.d, est.serv === s.id, false, () => {

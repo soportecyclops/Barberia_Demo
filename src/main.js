@@ -198,7 +198,7 @@ async function arrancar() {
   const tl = gsap.timeline();
   tl.from($$('.d', intro), { drawSVG: '0%', duration: 1.5, ease: 'power2.inOut', stagger: 0.07 }, 0.1)
     .from('.intro__marca', { opacity: 0, y: 14, duration: 0.9, ease: 'expo.out' }, 0.5)
-    .to(cuenta, { v: 100, duration: 1.9, ease: 'power1.inOut', onUpdate: () => (n.textContent = String(Math.round(cuenta.v))) }, 0.1)
+    .to(cuenta, { v: 100, duration: 1.2, ease: 'power1.inOut', onUpdate: () => (n.textContent = String(Math.round(cuenta.v))) }, 0.1)
     .to($$('.s.r', intro), { stroke: '#EE6256', duration: 0.6 }, 1.5).to($$('.s.b', intro), { stroke: '#5C86F0', duration: 0.6 }, 1.5);
 
   await Promise.all([escenaLista, new Promise((r) => tl.eventCallback('onComplete', () => r()))]);
@@ -211,14 +211,16 @@ async function arrancar() {
     if (salio) return; salio = true;
     if (chk.checked) { sonido.encender(true); sonidoBtn && sonidoBtn.setAttribute('aria-pressed', 'true'); }
     try { sessionStorage.setItem('cu-intro', '1'); } catch { /* sin storage */ }
-    gsap.timeline({ onComplete: () => { intro.remove(); H.classList.remove('trabado'); lenis && lenis.start(); montarScroll(); } })
+    H.classList.remove('trabado'); lenis && lenis.start();
+    gsap.timeline({ onComplete: () => { intro.remove(); montarScroll(); } })
       .to($('.intro__caja', intro), { opacity: 0, scale: 0.92, duration: 0.55, ease: 'power2.in' }, 0)
       .to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 0.25)
       .add(entrarHero, 0.55);
   };
   btn.addEventListener('click', salir);
   D.addEventListener('keydown', function k(e) { if (e.key === 'Escape' || e.key === 'Enter') { D.removeEventListener('keydown', k); salir(); } });
-  let auto = setTimeout(salir, 3400);                  // no frena a nadie: entra solo
+  ['wheel', 'touchstart', 'pointerdown'].forEach((ev) => addEventListener(ev, (e) => { if (!e.target.closest?.('.intro__sonido')) salir(); }, { once: true, passive: true }));
+  let auto = setTimeout(salir, 1200);                  // no frena a nadie: entra solo y cualquier toque la cierra
   chk.addEventListener('change', () => { clearTimeout(auto); });  // si toca el sonido, espera el botón
 }
 
